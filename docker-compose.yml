@@ -11,10 +11,16 @@ services:
       - 127.0.0.1:27017:27017
     networks:
       - cadmus-vpi-network
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
 
- # PostgreSQL
+  # PostgreSQL, with PostGIS (required by Pleiades; a superset of PostgreSQL,
+  # so it serves all the other databases too)
   cadmus-vpi-pgsql:
-    image: postgres
+    image: postgis/postgis
     container_name: cadmus-vpi-pgsql
     environment:
       - POSTGRES_USER=postgres
@@ -24,28 +30,45 @@ services:
       - 127.0.0.1:5432:5432
     networks:
       - cadmus-vpi-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
 
   # Cadmus vpi API
   cadmus-vpi-api:
-    image: vedph2020/cadmus-vpi-api:1.0.1
+    image: vedph2020/cadmus-vpi-api:1.1.0
     container_name: cadmus-vpi-api
     ports:
       - 127.0.0.1:5064:8080
     depends_on:
-      - cadmus-vpi-mongo
-      - cadmus-vpi-pgsql
+      cadmus-vpi-mongo:
+        condition: service_healthy
+      cadmus-vpi-pgsql:
+        condition: service_healthy
     environment:
       - ASPNETCORE_URLS=http://+:8080
       - CONNECTIONSTRINGS__DEFAULT=mongodb://cadmus-vpi-mongo:27017/{0}
       - CONNECTIONSTRINGS__AUTH=Server=cadmus-vpi-pgsql;port=5432;Database={0};User Id=postgres;Password=postgres;Include Error Detail=True
       - CONNECTIONSTRINGS__INDEX=Server=cadmus-vpi-pgsql;port=5432;Database={0};User Id=postgres;Password=postgres;Include Error Detail=True
       - CONNECTIONSTRINGS__MOL=Server=cadmus-vpi-pgsql;port=5432;Database=mol;User Id=postgres;Password=postgres;Include Error Detail=True
+      - CONNECTIONSTRINGS__TAXOSTORE=Server=cadmus-vpi-pgsql;port=5432;Database=taxo-vpi;User Id=postgres;Password=postgres;Include Error Detail=True
+      - CONNECTIONSTRINGS__ICONCLASS=Server=cadmus-vpi-pgsql;port=5432;Database=iconclass;User Id=postgres;Password=postgres;Include Error Detail=True
+      - CONNECTIONSTRINGS__PLEIADES=Server=cadmus-vpi-pgsql;port=5432;Database=pleiades;User Id=postgres;Password=postgres;Include Error Detail=True
       - SERILOG__CONNECTIONSTRING=mongodb://cadmus-vpi-mongo:27017/{0}-log
       - STOCKUSERS__0__PASSWORD=P4ss-W0rd!
       - SEED__DELAY=20
       - MESSAGING__APIROOTURL=http://cadmusapi.azurewebsites.net
       - MESSAGING__APPROOTURL=http://cadmusapi.com/
       - MESSAGING__SUPPORTEMAIL=support@cadmus.com
+    volumes:
+      # Iconclass data files (git clone https://github.com/iconclass/data
+      # into ./iconclass-data): imported when the iconclass database is missing
+      - ./iconclass-data:/data/iconclass:ro
+      # Pleiades binary table dumps (pleitool export, copied into
+      # ./pleiades-data): imported when the pleiades database has no places
+      - ./pleiades-data:/var/pleiades:ro
     networks:
       - cadmus-vpi-network
 
