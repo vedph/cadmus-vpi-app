@@ -1,5 +1,9 @@
 # History
 
+## 0.1.2
+
+- 2026-12-04: 🆕 added full Iconclass support including builder.
+
 ## 0.1.1
 
 - 2026-11-24: updated Angular and packages.

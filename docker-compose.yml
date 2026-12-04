@@ -38,7 +38,7 @@ services:
 
   # Cadmus vpi API
   cadmus-vpi-api:
-    image: vedph2020/cadmus-vpi-api:1.1.0
+    image: vedph2020/cadmus-vpi-api:1.1.1
     container_name: cadmus-vpi-api
     ports:
       - 127.0.0.1:5064:8080
@@ -74,7 +74,7 @@ services:
 
   # Cadmus vpi App
   cadmus-app:
-    image: vedph2020/cadmus-vpi-app:0.1.1
+    image: vedph2020/cadmus-vpi-app:0.1.2
     container_name: cadmus-vpi-app
     ports:
       - 127.0.0.1:4200:80

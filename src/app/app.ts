@@ -31,7 +31,12 @@ import { ThemeToggleComponent } from '@myrmidon/ngx-mat-tools';
 import { LOOKUP_CONFIGS_KEY, RefLookupConfig } from '@myrmidon/cadmus-refs-lookup';
 import { ViafRefLookupService } from '@myrmidon/cadmus-refs-viaf-lookup';
 import { ZoteroRefLookupService } from '@myrmidon/cadmus-refs-zotero-lookup';
-import { IconclassRefLookupService } from '@myrmidon/cadmus-refs-iconclass-lookup';
+import {
+  ICONCLASS_BUILDER_DIALOG_CONFIG,
+  IconclassBuilderDialogComponent,
+  IconclassNotation,
+  IconclassRefLookupService,
+} from '@myrmidon/cadmus-refs-iconclass-lookup';
 
 // cadmus
 import { AppRepository } from '@myrmidon/cadmus-state';
@@ -155,9 +160,13 @@ export class App implements OnInit, OnDestroy {
         iconUrl: '/img/iconclass128.png',
         description: 'Iconclass classification system',
         label: 'ID',
-        service: iconclass,
-        itemIdGetter: (item: any) => item?.n,
-        itemLabelGetter: (item: any) => item?.txt?.en,
+        service: inject(IconclassRefLookupService),
+        itemIdGetter: (item: IconclassNotation) => item?.n,
+        itemLabelGetter: (item: IconclassNotation) => item?.txt?.en || item?.n,
+        linkTemplate: 'https://iconclass.org/{n}',
+        // the More button opens the Iconclass builder
+        moreDialog: IconclassBuilderDialogComponent,
+        moreDialogConfig: ICONCLASS_BUILDER_DIALOG_CONFIG,
       },
     ] as RefLookupConfig[]);
   }
