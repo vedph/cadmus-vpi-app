@@ -241,10 +241,10 @@ importers:
         version: 20.0.1(339fe6a3c91ba7c82f205d75c1774e28)
       '@myrmidon/cadmus-graph-pg-ex':
         specifier: ^20.0.1
-        version: 20.0.1(74ee49ca1d3765c9f6485fdaeef68acb)
+        version: 20.0.1(840df2833bc15ea24152c3793c2a3e29)
       '@myrmidon/cadmus-graph-ui-ex':
         specifier: ^20.0.2
-        version: 20.0.2(26ab956d2e24dc76006bb76804f72e6a)
+        version: 20.0.2(a0506024df1b6a8442863443928a4d23)
       '@myrmidon/cadmus-item-editor':
         specifier: ^20.2.0
         version: 20.2.0(f9ea987b8305e219de925d2e4802d957)
@@ -335,6 +335,9 @@ importers:
       '@myrmidon/cadmus-profile-import':
         specifier: ^20.0.1
         version: 20.0.1(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(@angular/material@22.3.2(c941087d6d60c4fc4a15c0bd55d4a0f7))(@myrmidon/cadmus-api@20.1.0(84123ef50caaae0db6a6683ed527fa8f))(@myrmidon/ngx-tools@3.0.2(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(@angular/forms@22.3.2(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(@angular/platform-browser@22.3.2(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)))(rxjs@7.8.2)))
+      '@myrmidon/cadmus-profile-view':
+        specifier: ^20.0.0
+        version: 20.0.0(6c5bcb1569e4d68baffac9f51335240d)
       '@myrmidon/cadmus-refs-asserted-chronotope':
         specifier: ^12.1.0
         version: 12.1.0(5906a07b6f3ee9d147275c50d9328d88)
@@ -514,8 +517,8 @@ importers:
 
 packages:
 
-  3d-force-graph@1.80.1:
-    resolution: {integrity: sha512-8+JcH/K1MkVncxthCVg1vdNY49PSUY7gPMlFzBHJD91AmofqqxZNnVo5RfY61BShwZk6koqyYK7f5hp+NT6utQ==}
+  3d-force-graph@1.80.3:
+    resolution: {integrity: sha512-FGCzWpd519k2yLHraEVbSej3MG0JBXMNYrk4SpeYwCdDwJAL67o19ySkQAHqp6GXGc1CRGYxDAqwDB7uYSSbFQ==}
     engines: {node: '>=12'}
 
   '@ampproject/remapping@2.3.0':
@@ -1778,6 +1781,20 @@ packages:
       '@angular/material': ^22.2.1
       '@myrmidon/cadmus-api': ^20.0.0
       '@myrmidon/ngx-tools': ^3.0.2
+
+  '@myrmidon/cadmus-profile-view@20.0.0':
+    resolution: {integrity: sha512-FJExw5La9wZyc5CQ0c8mpjx23futQ1j3VJT9voIOnjmP/xzlYnOGTxYjbhWGXQ1+X5nn4SYbzsoyvZoKX+UwPQ==}
+    peerDependencies:
+      3d-force-graph: ^1.80.2
+      '@angular/common': ^22.3.0
+      '@angular/core': ^22.3.0
+      '@angular/forms': ^22.3.0
+      '@angular/material': ^22.3.0
+      '@myrmidon/cadmus-core': ^20.1.0
+      '@myrmidon/ngx-tools': ^3.0.2
+      d3-force: ^3.0.0
+      force-graph: ^1.52.0
+      three: ^0.187.0
 
   '@myrmidon/cadmus-refs-asserted-chronotope@12.1.0':
     resolution: {integrity: sha512-FDGmrq2I4pn7EQBpY6k/fRh1aumf/kF+eUkg8T2uSCQ0mM9QUB7J5oHAmn4OP+Yw1bPowDLTHYnGGlRSnaMp8Q==}
@@ -4088,7 +4105,7 @@ packages:
 
 snapshots:
 
-  3d-force-graph@1.80.1:
+  3d-force-graph@1.80.3:
     dependencies:
       accessor-fn: 1.5.3
       kapsule: 1.16.3
@@ -4797,7 +4814,7 @@ snapshots:
       '@myrmidon/ngx-mat-tools': 3.0.1(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))
       '@myrmidon/ngx-tools': 3.0.2(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(@angular/forms@22.3.2(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(@angular/platform-browser@22.3.2(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)))(rxjs@7.8.2))
 
-  '@myrmidon/cadmus-graph-pg-ex@20.0.1(74ee49ca1d3765c9f6485fdaeef68acb)':
+  '@myrmidon/cadmus-graph-pg-ex@20.0.1(840df2833bc15ea24152c3793c2a3e29)':
     dependencies:
       '@angular/common': 22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2)
       '@angular/core': 22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)
@@ -4805,14 +4822,14 @@ snapshots:
       '@myrmidon/cadmus-api': 20.1.0(84123ef50caaae0db6a6683ed527fa8f)
       '@myrmidon/cadmus-core': 20.1.0(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(@myrmidon/ngx-tools@3.0.2(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(@angular/forms@22.3.2(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(@angular/platform-browser@22.3.2(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)))(rxjs@7.8.2)))
       '@myrmidon/cadmus-graph-ui': 20.0.0(81b12d3086bbfc43e219627630edd95c)
-      '@myrmidon/cadmus-graph-ui-ex': 20.0.2(26ab956d2e24dc76006bb76804f72e6a)
+      '@myrmidon/cadmus-graph-ui-ex': 20.0.2(a0506024df1b6a8442863443928a4d23)
       '@myrmidon/cadmus-refs-lookup': 11.1.1(f01ce88e7129f92b4f7270c803816e23)
       '@myrmidon/ngx-mat-tools': 3.0.1(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))
       '@myrmidon/ngx-tools': 3.0.2(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(@angular/forms@22.3.2(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(@angular/platform-browser@22.3.2(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)))(rxjs@7.8.2))
 
-  '@myrmidon/cadmus-graph-ui-ex@20.0.2(26ab956d2e24dc76006bb76804f72e6a)':
+  '@myrmidon/cadmus-graph-ui-ex@20.0.2(a0506024df1b6a8442863443928a4d23)':
     dependencies:
-      3d-force-graph: 1.80.1
+      3d-force-graph: 1.80.3
       '@angular/common': 22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2)
       '@angular/core': 22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)
       '@angular/material': 22.3.2(c941087d6d60c4fc4a15c0bd55d4a0f7)
@@ -5235,6 +5252,19 @@ snapshots:
       '@angular/material': 22.3.2(c941087d6d60c4fc4a15c0bd55d4a0f7)
       '@myrmidon/cadmus-api': 20.1.0(84123ef50caaae0db6a6683ed527fa8f)
       '@myrmidon/ngx-tools': 3.0.2(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(@angular/forms@22.3.2(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(@angular/platform-browser@22.3.2(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)))(rxjs@7.8.2))
+
+  '@myrmidon/cadmus-profile-view@20.0.0(6c5bcb1569e4d68baffac9f51335240d)':
+    dependencies:
+      3d-force-graph: 1.80.3
+      '@angular/common': 22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2)
+      '@angular/core': 22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)
+      '@angular/forms': 22.3.2(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(@angular/platform-browser@22.3.2(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)))(rxjs@7.8.2)
+      '@angular/material': 22.3.2(c941087d6d60c4fc4a15c0bd55d4a0f7)
+      '@myrmidon/cadmus-core': 20.1.0(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(@myrmidon/ngx-tools@3.0.2(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(@angular/forms@22.3.2(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(@angular/platform-browser@22.3.2(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)))(rxjs@7.8.2)))
+      '@myrmidon/ngx-tools': 3.0.2(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(@angular/forms@22.3.2(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(@angular/platform-browser@22.3.2(@angular/common@22.3.2(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.2(@angular/compiler@22.3.2)(rxjs@7.8.2)))(rxjs@7.8.2))
+      d3-force: 3.0.0
+      force-graph: 1.52.0
+      three: 0.186.1
 
   '@myrmidon/cadmus-refs-asserted-chronotope@12.1.0(5906a07b6f3ee9d147275c50d9328d88)':
     dependencies:

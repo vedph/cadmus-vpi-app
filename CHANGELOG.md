@@ -1,5 +1,9 @@
 # History
 
+## 0.1.3
+
+- 2026-12-05: 🆕 added facet view.
+
 ## 0.1.2
 
 - 2026-12-04: 🆕 added full Iconclass support including builder.
